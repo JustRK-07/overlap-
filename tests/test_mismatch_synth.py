@@ -497,7 +497,7 @@ def test_global_shift_systematic(workdir):
 
     assert len(report.findings) == 17
     assert report.summary()["by_severity"] == {"CRITICAL": 1, "WARNING": 1,
-                                                "INFO": 15}
+                                                "INFO": 15, "REVIEW": 0}
 
     systematic = [f for f in report.findings if f.systematic]
     assert len(systematic) == 15

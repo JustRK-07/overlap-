@@ -354,7 +354,7 @@ pipeline compares them at the axes step:
   between them. This reading needs no header, so it is immune to a wrong
   one.
 
-When the two disagree (more than 2% apart) the job **pauses at
+When the two disagree (more than 10% apart) the job **pauses at
 `awaiting_axes`** and says so:
 
 > the grid spacing says the two drawings share a scale of 1, but the units

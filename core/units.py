@@ -44,6 +44,12 @@ MM_PER_UNIT = {
     "ft": 304.8,
 }
 
+#: How far the grid scale may sit from the header scale before the units are
+#: questioned.  Two different units differ by at least 2.54x (in / cm), so a few
+#: percent is never a unit mix-up: it is one misplaced axis moving the median
+#: spacing, which the fit reports as an outlier.
+UNIT_CONFLICT_TOLERANCE = 0.10
+
 #: The ``$INSUNITS`` code for each unit name (ezdxf's table).
 UNIT_CODES = {
     "mm": 4,
@@ -383,7 +389,7 @@ class Decision:
 def decide(mech: FileUnits, str_: FileUnits, *,
            mech_spacing: float | None = None,
            str_spacing: float | None = None,
-           tolerance: float = 0.02) -> Decision:
+           tolerance: float = UNIT_CONFLICT_TOLERANCE) -> Decision:
     """Compare the grid reading with the header reading and decide.
 
     The comparison is between the scale the **grid** implies and the scale

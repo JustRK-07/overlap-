@@ -476,3 +476,20 @@ def test_the_export_keeps_the_geometry_it_was_drawn_with(fx_isolated_jobs, tmp_p
            for e in out.modelspace()
            if e.dxftype() == "LINE" and str(e.dxf.layer).startswith("MECH|")}
     assert src <= got, len(src - got)
+
+
+@pytest.mark.parametrize("mech_spacing, str_unit, conflict", [
+    (5650.0 / 5500.0, "mm", False),   # one shifted axis moved the median by 2.7 %
+    (1.0, "mm", False),
+    (2.54, "cm", True),               # the closest pair of units: in against cm
+    (25.4, "mm", True),
+])
+def test_only_a_unit_sized_difference_is_a_conflict(mech_spacing, str_unit, conflict):
+    """A misplaced axis is an outlier for the fit, not a question about units."""
+    from core.units import MM_PER_UNIT, UNIT_CONFLICT_TOLERANCE, FileUnits, decide
+
+    closest = min(a / b for a in MM_PER_UNIT.values() for b in MM_PER_UNIT.values() if a > b)
+    assert 1.0 + UNIT_CONFLICT_TOLERANCE < closest
+
+    unit = FileUnits(name=str_unit, header_name=str_unit, header_code=None, source="header")
+    assert decide(unit, unit, mech_spacing=mech_spacing, str_spacing=1.0).conflict is conflict
