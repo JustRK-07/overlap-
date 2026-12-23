@@ -529,11 +529,11 @@ repeated many times.
 
 The whole review ran against synthetic fixtures.  The real drawings turned
 out to be on this machine at
-`edi_sem_5/ISGEC-4/dxf/TP-104 {MECH,STR} GA_clean3.dxf`, so the suite was
+`$ISGEC_DIR/dxf/TP-104 {MECH,STR} GA_clean3.dxf`, so the suite was
 run against them:
 
 ```bash
-ISGEC_DIR=.../edi_sem_5/ISGEC-4 python3 -m pytest -q
+ISGEC_DIR=/path/to/ISGEC python3 -m pytest -q
 ```
 
 That took the skips from 15 to **0** and immediately exposed three defects
@@ -642,9 +642,9 @@ that no synthetic fixture can reach.
 |---|---|---|
 | 2026-10-25 | Analysis | 7 review agents + 3 fix-mapping agents; 84 files; defects independently reproduced |
 | 2026-10-25 | Phase 1 (Tier 1) | **A1–A10 all VERIFIED.** 16 new regression tests; suite 389 → **405 passed**, 24 skipped, 0 failed. Every new test proven to FAIL on the original code (A1/A3/A5–A8 by temporary revert; A2/A4/A9/A10 by construction). |
-| 2026-10-26 | Phase 8 | **The real drawings.**  Found on this machine at `edi_sem_5/ISGEC-4/dxf/`.  Running the suite against them took the skips from 15 to 0 and exposed three defects no synthetic fixture can reach: the MECH grid is only *labelled*, not drawn (F1); RTEXT carries no `layer` (F2); and the MECH header says inches (F3).  Real-drawings suite: **509 passed, 0 failed, 0 skipped** (12 min — the drawings are 14 MB).  The transform the pipeline now produces matches the original ISGEC pipeline's own `transform.json` to 4 decimals. |
+| 2026-10-26 | Phase 8 | **The real drawings.**  Found on this machine at `$ISGEC_DIR/dxf/`.  Running the suite against them took the skips from 15 to 0 and exposed three defects no synthetic fixture can reach: the MECH grid is only *labelled*, not drawn (F1); RTEXT carries no `layer` (F2); and the MECH header says inches (F3).  Real-drawings suite: **509 passed, 0 failed, 0 skipped** (12 min — the drawings are 14 MB).  The transform the pipeline now produces matches the original ISGEC pipeline's own `transform.json` to 4 decimals. |
 | 2026-10-26 | **Verification** | 509 tests collected; **494 passed, 15 skipped, 0 failed**.  64 files changed, +5 686 / −331. |
-| 2026-10-26 | Phase 8 | **The real drawings.**  Found on this machine at `edi_sem_5/ISGEC-4/dxf/`.  Running the suite against them took the skips from 15 to 0 and exposed three defects no synthetic fixture can reach: the MECH grid is only *labelled*, not drawn (F1); RTEXT carries no `layer` (F2); and the MECH header says inches (F3).  Real-drawings suite: **509 passed, 0 failed, 0 skipped** (12 min — the drawings are 14 MB).  The transform the pipeline now produces matches the original ISGEC pipeline's own `transform.json` to 4 decimals. |
+| 2026-10-26 | Phase 8 | **The real drawings.**  Found on this machine at `$ISGEC_DIR/dxf/`.  Running the suite against them took the skips from 15 to 0 and exposed three defects no synthetic fixture can reach: the MECH grid is only *labelled*, not drawn (F1); RTEXT carries no `layer` (F2); and the MECH header says inches (F3).  Real-drawings suite: **509 passed, 0 failed, 0 skipped** (12 min — the drawings are 14 MB).  The transform the pipeline now produces matches the original ISGEC pipeline's own `transform.json` to 4 decimals. |
 | 2026-10-26 | **Verification** | `tests/verify_fixes.py` re-runs all 14 reproductions — **14/14 pass**.  The app boots on the `PORT` override, serves the findings panel, and `/api/v1/capabilities` reports `dwg_export: false` (ODA is not installed here).  `run.sh` now honours `PORT`/`HOST` — the README documented a `PORT=8765 ./run.sh` that was silently ignored. |
 | 2026-10-26 | Phase 7 | Final state recorded below. |
 | 2026-10-25 | Phase 6 | **A11–A13 VERIFIED, all the missing plan test files written, and the hygiene D1–D14 fixed.**  Suite 478 → **494 passed**; the skips went 24 → 15 (nine geometry-free tests recovered).  D1 was the important one: the mismatch severity check was vacuous, so severity had never really been tested. |

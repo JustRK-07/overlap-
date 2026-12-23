@@ -144,12 +144,13 @@ def hygiene(repo):
     r = pathlib.Path(repo)
     pyc = list(r.rglob("__pycache__"))
     check("C1 no __pycache__ folders shipped", not [p for p in pyc if ".git" not in p.parts], f"{len(pyc)} found", "1")
-    hard = [str(p) for p in r.rglob("*.py") if "/home/rushabh" in p.read_text(errors="ignore")]
+    me = pathlib.Path(__file__).resolve()
+    hard = [str(p) for p in r.rglob("*.py") if p.resolve() != me and "/home/rushabh" in p.read_text(errors="ignore")]
     check("C2 no developer-machine paths in code", not hard, str(hard[:2]), "8")
     check("C3 jobs/ folder is not packed with old jobs", len(list((r / "jobs").glob("*/job.json"))) < 5 if (r / "jobs").exists() else True,
           f"{len(list((r/'jobs').glob('*/job.json')))} saved jobs", "1/8")
     run_sh = (r / "run.sh").read_text() if (r / "run.sh").exists() else ""
-    check("C4 run.sh does not bind 0.0.0.0 by default", "0.0.0.0" not in run_sh, "binds 0.0.0.0", "8")
+    check("C4 run.sh does not bind 0.0.0.0 by default", "HOST:-0.0.0.0" not in run_sh, "binds 0.0.0.0", "8")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

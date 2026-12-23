@@ -31,8 +31,8 @@ import requests
 # documented "./run.sh && python3 tests/smoke_test.py" sequence fail
 # at the health check.
 API = os.environ.get("OVERLAY_URL", "http://127.0.0.1:8000")
-ISGEC = Path(os.environ.get("ISGEC_DIR",
-    "/home/rushabh/Desktop/Rushabh New Laptop Files/desktop/Rushabh/edi_sem_5/ISGEC"))
+ISGEC = Path(os.environ.get(
+    "ISGEC_DIR", str(Path(__file__).resolve().parent.parent.parent / "ISGEC")))
 TIMEOUT_SEC = 180
 
 MECH = ISGEC / "dxf" / "TP-104 MECH GA_clean3.dxf"

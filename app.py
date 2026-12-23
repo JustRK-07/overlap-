@@ -36,7 +36,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="ISGEC Overlay",
+    title="ISGEC Drawing Overlay",
     description="Superimpose two CAD drawings in your browser",
     version="0.1.0",
     lifespan=lifespan,

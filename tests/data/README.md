@@ -13,12 +13,6 @@ They live in the ISGEC checkout, in its `dxf/` directory:
 <ISGEC>/dxf/TP-104 STR GA_clean3.dxf
 ```
 
-On this machine that is:
-
-```
-~/Desktop/Rushabh New Laptop Files/desktop/Rushabh/edi_sem_5/ISGEC-4/dxf/
-```
-
 Note the `_clean3` suffix — these are the *pre-cleaned* outputs of the
 original ISGEC pipeline, not the raw uploads.
 
@@ -43,7 +37,7 @@ so the tests that need the real drawings **skip** unless you point it at a
 checkout:
 
 ```bash
-ISGEC_DIR=/path/to/ISGEC-4 python3 -m pytest -q
+ISGEC_DIR=/path/to/ISGEC python3 -m pytest -q
 ```
 
 With `ISGEC_DIR` unset the five TP-104 tests skip and the rest of the suite

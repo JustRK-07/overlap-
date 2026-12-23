@@ -55,7 +55,7 @@ MAX_UPLOAD_MB = 200
 # The units of each drawing are NOT an option: they are resolved from the
 # grid at the axes step and recorded per file in `job.unit_overrides`.
 #
-# See README.md §"Options".
+# See docs/REFERENCE.md §"Options".
 
 COLOR_MODES = ("original", "contrast")
 FIT_MODELS = ("similarity", "affine")

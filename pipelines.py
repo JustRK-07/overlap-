@@ -8,7 +8,7 @@ resume_after_axes(), which walks stages 8-11 to completion.
 
 Each stage writes its output to jobs/<id>/<subdir>/ before the worker
 moves on. update_status() reflects each stage's completion in job.json.
-The UI's step rail numbers them the same way (README.md has the table).
+The UI's step rail numbers them the same way (docs/REFERENCE.md has the table).
 
 Stages:
   1.  validate       — sniff formats, ensure files are readable

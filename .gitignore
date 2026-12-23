@@ -44,3 +44,6 @@ htmlcov/
 
 # Big test artifacts
 *.tmp
+
+# Generated sample drawings
+examples/sample/
