@@ -40,7 +40,7 @@ checkout:
 ISGEC_DIR=/path/to/ISGEC python3 -m pytest -q
 ```
 
-With `ISGEC_DIR` unset the five TP-104 tests skip and the rest of the suite
+With `ISGEC_DIR` unset the TP-104 tests skip and the rest of the suite
 runs on the synthetic fixtures alone.
 
 ## What this directory is for

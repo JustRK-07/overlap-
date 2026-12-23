@@ -93,8 +93,8 @@ python3 -m pytest -q
 ```
 
 Most tests build their own drawings with a known offset, rotation and scale, so
-results are checked against exact answers. Five need the real TP-104 drawings and
-are skipped without them. `tests/verify_fixes.py` re-runs 14 bugs found in review.
+results are checked against exact answers. The ones that need the real TP-104
+drawings are skipped without them. `tests/verify_fixes.py` re-runs 14 bugs found in review.
 
 ## Built with
 
