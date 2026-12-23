@@ -103,6 +103,10 @@ GRID_LAYERS = {
 # candidates
 # ─────────────────────────────────────────────────────────────────────────────
 
+#: The family given to items picked by layer — internal, never shown.
+_LAYER_FAMILY = "__offset_layers__"
+
+
 def _selector_matches(sel: dict, feature) -> bool:
     """Does a rule's selector claim this feature?"""
     layers = [str(s).upper() for s in (sel.get("layers") or ())]
@@ -168,7 +172,7 @@ def _layer_features(env, source: str, layers) -> list:
         pattern = "|".join(_re.escape(n) for n in names)
     else:
         return []
-    fam = Family(name="__offset_layers__", src=source,
+    fam = Family(name=_LAYER_FAMILY, src=source,
                  features=_LAYER_KINDS, layer_regex=pattern, block_regex=None,
                  size_min_mm=None, size_max_mm=None, size_key="w")
     pol = env.policy.replace(families=tuple(env.policy.families) + (fam,))
@@ -432,6 +436,13 @@ def _match_edges(rule, mech_edges, str_edges, mm: float):
 # the finding
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _name(feature, family: str) -> str:
+    """What a finding's message calls an item."""
+    if family and family != _LAYER_FAMILY:
+        return family
+    return f"item on layer {feature.layer}" if feature.layer else "item"
+
+
 def _ref(feature, family: str) -> EntityRef:
     return feature.entity_ref(family)
 
@@ -499,6 +510,11 @@ def run(env) -> list[Finding]:
         findings = _report(env, rule, pairs, ambiguous, mech_edges, str_edges,
                           mech_owner, str_owner, mech_slot, str_slot, mm)
         out += findings
+        if findings:
+            # A difference was measured *between* the two drawings, so they
+            # were compared.  Pairs that merely agree are not counted: a few
+            # coincident edges must never earn a "passed" on their own.
+            env.covered_pairs += 1
 
         # the unmatched are counted in **objects**, not edges: an item
         # whose four edges all failed to pair is one unmatched item.
@@ -651,9 +667,9 @@ def _report(env, rule, pairs, ambiguous, mech_edges, str_edges, mech_owner,
                     "mech": _source(mf, fam_m),
                     "str": _source(sf, fam_s),
                 },
-                message=(f"{rule.name}: the MECH {fam_m or 'item'} is "
+                message=(f"{rule.name}: the MECH {_name(mf, fam_m)} is "
                          f"{dist:.1f} mm narrower than the STR "
-                         f"{fam_s or 'item'}"),
+                         f"{_name(sf, fam_s)}"),
             ))
             continue
         if cand["classification"] == "gap_difference":
@@ -688,7 +704,7 @@ def _report(env, rule, pairs, ambiguous, mech_edges, str_edges, mech_owner,
                     "mech": _source(mf, fam_m),
                     "str": _source(sf, fam_s),
                 },
-                message=(f"{rule.name}: the MECH {fam_m or 'item'} is "
+                message=(f"{rule.name}: the MECH {_name(mf, fam_m)} is "
                          f"{dist:.1f} mm wider than the gap between the two "
                          f"STR parts"),
             ))
@@ -721,8 +737,8 @@ def _report(env, rule, pairs, ambiguous, mech_edges, str_edges, mech_owner,
                 "mech": _source(mf, fam_m),
                 "str": _source(sf, fam_s),
             },
-            message=(f"{rule.name}: the MECH {fam_m or 'item'} is "
-                     f"{dist:.1f} mm from the STR {fam_s or 'item'}"
+            message=(f"{rule.name}: the MECH {_name(mf, fam_m)} is "
+                     f"{dist:.1f} mm from the STR {_name(sf, fam_s)}"
                      + (" — not resolved" if ambiguous_cand else "")),
         ))
 

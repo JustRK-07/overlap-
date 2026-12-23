@@ -267,7 +267,9 @@ def detect(mech_doc, str_doc, affine=None, *, policy=None, fit_ctx=None,
     # How many rule legs the policy has — the denominator of the coverage
     # the status is decided on.
     env.total_pairs = (len(pol.pairs.bolts) + len(pol.pairs.support)
-                       + len(pol.pairs.containment) + len(pol.pairs.clash))
+                       + len(pol.pairs.containment) + len(pol.pairs.clash)
+                       + sum(1 for r in pol.offset_rules
+                             if r.enabled and r.method == "edge_to_edge"))
 
     findings: list = []
     for name, module in (("bolts", _bolts), ("support", _support),

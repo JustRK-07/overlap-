@@ -265,7 +265,10 @@
         if (s.state === "failed") {
           el.classList.add("failed");
           el.querySelector(".step-state").textContent = "failed";
-        } else if (s.state === "awaiting_axes" && n === 5) {
+        } else if (s.state === "done") {
+          el.classList.add("done");
+          el.querySelector(".step-state").textContent = "done";
+        } else if (s.state === "awaiting_axes") {
           el.classList.add("active");
           el.querySelector(".step-state").textContent = "waiting";
         } else {
@@ -781,7 +784,7 @@
       const otherCount = body.other_warnings_count || 0;
       const statusMsg = status === "passed"
         ? `<span class="findings-ok">✓ the two drawings were compared and agree</span>`
-        : `<span class="findings-warn"> ⚠ the MECH vs STR check was ${_esc(status)}</span>` +
+        : `<span class="findings-warn"> ⚠ MECH vs STR check: ${_esc(status.replaceAll("_", " "))}</span>` +
           (reason ? `<span class="muted"> — ${_esc(reason)}</span>` : "") +
           (otherCount
             ? `<span class="muted"> · ${otherCount} other warning(s) (intra-drawing)</span>`
@@ -820,6 +823,7 @@
         (bySev.CRITICAL ? ` · ${bySev.CRITICAL} critical` : "") +
         (bySev.WARNING ? ` · ${bySev.WARNING} warning` : "") +
         (bySev.INFO ? ` · ${bySev.INFO} info` : "") +
+        (bySev.REVIEW ? ` · ${bySev.REVIEW} to review` : "") +
         (others ? ` · ${others} other warning(s) (intra-drawing)` : "");
 
       // the preview + the world → pixel map (for the click-to-locate ring)

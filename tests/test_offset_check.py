@@ -464,3 +464,48 @@ def test_the_bay_is_in_ascending_grid_order(tmp_path):
     env = _Env()
     # a point between the A and B axes (x = 100 is B) and between 1 and 2
     assert _grid_bay(env, 50.0, 50.0) == "A-B / 1-2"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# the headline status
+# ─────────────────────────────────────────────────────────────────────────────
+
+GOOD_FIT = {
+    "quality": {"status": "ok"},
+    "rms_residual": 0.0,
+    "correspondences": [
+        {"label": "A-1", "str": [0.0, 0.0], "mech": [0.0, 0.0],
+         "residual": 0.0, "loo_residual": 0.0, "inlier": True},
+    ],
+}
+
+
+def _shifted(tmp_path, dx, **rule):
+    mech, str_ = _doc(), _doc()
+    _rect(mech, "DUCT", 0.0, 0.0, w=1000.0, h=600.0)
+    _rect(str_, "STEEL", dx, 0.0, w=1000.0, h=600.0)
+    return _run(tmp_path, mech, str_, fit_ctx=GOOD_FIT,
+                rules=[_rule(mech_selector={"layers": ["DUCT"]},
+                             str_selector={"layers": ["STEEL"]}, **rule)])
+
+
+def test_an_offset_finding_means_the_drawings_were_compared(tmp_path):
+    """A measured offset must not sit under "not really compared"."""
+    report = _shifted(tmp_path, 7.5, needs_review=False)
+    assert report.findings
+    assert report.status == "discrepancies_found", report.reason
+    message = report.findings[0].message
+    assert "layer DUCT" in message and "layer STEEL" in message
+    assert "__" not in message
+
+
+def test_a_provisional_offset_rule_asks_for_a_review(tmp_path):
+    report = _shifted(tmp_path, 7.5, needs_review=True)
+    assert report.findings
+    assert report.status == "review_required", report.reason
+
+
+def test_agreeing_edges_alone_never_pass_the_drawing(tmp_path):
+    report = _shifted(tmp_path, 0.0, needs_review=False)
+    assert not report.findings
+    assert report.status == "insufficient_coverage"

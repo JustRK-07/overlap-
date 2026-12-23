@@ -13,6 +13,9 @@ So the check now says what it actually did:
     every rule that had items on both sides was compared, and they agreed.
 ``discrepancies_found``
     the same, but the comparison found something to report.
+``review_required``
+    the same, but every finding is ambiguous or comes from a provisional
+    rule, so an engineer has to decide whether it is a defect.
 ``insufficient_coverage``
     **no rule had items on both sides** — the drawings were not really
     compared, so nothing can be concluded.  This is never ``passed``.
@@ -31,7 +34,7 @@ can never disagree about what a status means.
 """
 from __future__ import annotations
 
-#: The six outcomes.
+#: The outcomes.
 PASSED = "passed"
 DISCREPANCIES_FOUND = "discrepancies_found"
 REVIEW_REQUIRED = "review_required"
